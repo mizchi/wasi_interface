@@ -12,7 +12,7 @@ pub(all) struct ClocksMonotonicClockInstant(UInt64)
 pub(all) struct ClocksMonotonicClockDuration(UInt64)
 
 ///|
-pub(all) struct ClocksMonotonicClockPollable(Int)
+pub(all) struct ClocksMonotonicClockPollable(Int32)
 
 ///|
 pub(open) trait WasiClocksMonotonicClockAdapter {

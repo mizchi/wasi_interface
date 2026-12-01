@@ -6,13 +6,13 @@
 
 ///|
 /// Module key: IoPoll
-pub(all) struct IoPollPollable(Int)
+pub(all) struct IoPollPollable(Int32)
 
 ///|
 pub(open) trait WasiIoPollAdapter {
   fn pollable_ready(Self) -> Result[Bool, WasiError] = _
   fn pollable_block(Self) -> Result[Unit, WasiError] = _
-  fn poll(Self, Array[IoPollPollable]) -> Result[Array[UInt], WasiError] = _
+  fn poll(Self, Array[IoPollPollable]) -> Result[Array[UInt32], WasiError] = _
 }
 
 ///|

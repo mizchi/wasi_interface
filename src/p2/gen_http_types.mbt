@@ -29,7 +29,7 @@ pub(all) enum HttpTypesScheme {
 ///|
 pub(all) struct HttpTypesDnsErrorPayload {
   rcode : String?
-  info_code : UInt?
+  info_code : UInt32?
 }
 
 ///|
@@ -41,7 +41,7 @@ pub(all) struct HttpTypesTlsAlertReceivedPayload {
 ///|
 pub(all) struct HttpTypesFieldSizePayload {
   field_name : String?
-  field_size : UInt?
+  field_size : UInt32?
 }
 
 ///|
@@ -67,15 +67,15 @@ pub(all) enum HttpTypesErrorCode {
   HttpRequestMethodInvalid
   HttpRequestUriInvalid
   HttpRequestUriTooLong
-  HttpRequestHeaderSectionSize(UInt?)
+  HttpRequestHeaderSectionSize(UInt32?)
   HttpRequestHeaderSize(HttpTypesFieldSizePayload?)
-  HttpRequestTrailerSectionSize(UInt?)
+  HttpRequestTrailerSectionSize(UInt32?)
   HttpRequestTrailerSize(HttpTypesFieldSizePayload)
   HttpResponseIncomplete
-  HttpResponseHeaderSectionSize(UInt?)
+  HttpResponseHeaderSectionSize(UInt32?)
   HttpResponseHeaderSize(HttpTypesFieldSizePayload)
   HttpResponseBodySize(UInt64?)
-  HttpResponseTrailerSectionSize(UInt?)
+  HttpResponseTrailerSectionSize(UInt32?)
   HttpResponseTrailerSize(HttpTypesFieldSizePayload)
   HttpResponseTransferCoding(String?)
   HttpResponseContentCoding(String?)
@@ -104,58 +104,58 @@ pub(all) struct HttpTypesFieldName(String)
 pub(all) struct HttpTypesFieldValue(Bytes)
 
 ///|
-pub(all) struct HttpTypesFields(Int)
+pub(all) struct HttpTypesFields(Int32)
 
 ///|
-pub(all) struct HttpTypesHeaders(Int)
+pub(all) struct HttpTypesHeaders(Int32)
 
 ///|
-pub(all) struct HttpTypesTrailers(Int)
+pub(all) struct HttpTypesTrailers(Int32)
 
 ///|
-pub(all) struct HttpTypesIncomingRequest(Int)
+pub(all) struct HttpTypesIncomingRequest(Int32)
 
 ///|
-pub(all) struct HttpTypesOutgoingRequest(Int)
+pub(all) struct HttpTypesOutgoingRequest(Int32)
 
 ///|
-pub(all) struct HttpTypesRequestOptions(Int)
+pub(all) struct HttpTypesRequestOptions(Int32)
 
 ///|
-pub(all) struct HttpTypesResponseOutparam(Int)
+pub(all) struct HttpTypesResponseOutparam(Int32)
 
 ///|
-pub(all) struct HttpTypesStatusCode(Int)
+pub(all) struct HttpTypesStatusCode(Int32)
 
 ///|
-pub(all) struct HttpTypesIncomingResponse(Int)
+pub(all) struct HttpTypesIncomingResponse(Int32)
 
 ///|
-pub(all) struct HttpTypesIncomingBody(Int)
+pub(all) struct HttpTypesIncomingBody(Int32)
 
 ///|
-pub(all) struct HttpTypesFutureTrailers(Int)
+pub(all) struct HttpTypesFutureTrailers(Int32)
 
 ///|
-pub(all) struct HttpTypesOutgoingResponse(Int)
+pub(all) struct HttpTypesOutgoingResponse(Int32)
 
 ///|
-pub(all) struct HttpTypesOutgoingBody(Int)
+pub(all) struct HttpTypesOutgoingBody(Int32)
 
 ///|
-pub(all) struct HttpTypesFutureIncomingResponse(Int)
+pub(all) struct HttpTypesFutureIncomingResponse(Int32)
 
 ///|
 pub(all) struct HttpTypesDuration(UInt64)
 
 ///|
-pub(all) struct HttpTypesPollable(Int)
+pub(all) struct HttpTypesPollable(Int32)
 
 ///|
-pub(all) struct HttpTypesOutputStream(Int)
+pub(all) struct HttpTypesOutputStream(Int32)
 
 ///|
-pub(all) struct HttpTypesIoError(Int)
+pub(all) struct HttpTypesIoError(Int32)
 
 ///|
 pub(open) trait WasiHttpTypesAdapter {
@@ -205,7 +205,7 @@ pub(open) trait WasiHttpTypesAdapter {
     HttpTypesDuration?,
     WasiError,
   ] = _
-  fn response_outparam_send_informational(Self, UInt, HttpTypesHeaders) -> Result[
+  fn response_outparam_send_informational(Self, UInt32, HttpTypesHeaders) -> Result[
     Unit,
     WasiError,
   ] = _

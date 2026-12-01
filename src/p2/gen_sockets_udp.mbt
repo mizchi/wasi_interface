@@ -18,28 +18,28 @@ pub(all) struct SocketsUdpOutgoingDatagram {
 }
 
 ///|
-pub(all) struct SocketsUdpUdpSocket(Int)
+pub(all) struct SocketsUdpUdpSocket(Int32)
 
 ///|
-pub(all) struct SocketsUdpIncomingDatagramStream(Int)
+pub(all) struct SocketsUdpIncomingDatagramStream(Int32)
 
 ///|
-pub(all) struct SocketsUdpOutgoingDatagramStream(Int)
+pub(all) struct SocketsUdpOutgoingDatagramStream(Int32)
 
 ///|
-pub(all) struct SocketsUdpIpSocketAddress(Int)
+pub(all) struct SocketsUdpIpSocketAddress(Int32)
 
 ///|
-pub(all) struct SocketsUdpNetwork(Int)
+pub(all) struct SocketsUdpNetwork(Int32)
 
 ///|
-pub(all) struct SocketsUdpErrorCode(Int)
+pub(all) struct SocketsUdpErrorCode(Int32)
 
 ///|
-pub(all) struct SocketsUdpIpAddressFamily(Int)
+pub(all) struct SocketsUdpIpAddressFamily(Int32)
 
 ///|
-pub(all) struct SocketsUdpPollable(Int)
+pub(all) struct SocketsUdpPollable(Int32)
 
 ///|
 pub(open) trait WasiSocketsUdpAdapter {

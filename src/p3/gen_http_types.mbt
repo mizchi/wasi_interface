@@ -49,15 +49,15 @@ pub(all) enum HttpTypesErrorCode {
   HttpRequestMethodInvalid
   HttpRequestUriInvalid
   HttpRequestUriTooLong
-  HttpRequestHeaderSectionSize(UInt?)
+  HttpRequestHeaderSectionSize(UInt32?)
   HttpRequestHeaderSize(HttpTypesFieldSizePayload?)
-  HttpRequestTrailerSectionSize(UInt?)
+  HttpRequestTrailerSectionSize(UInt32?)
   HttpRequestTrailerSize(HttpTypesFieldSizePayload)
   HttpResponseIncomplete
-  HttpResponseHeaderSectionSize(UInt?)
+  HttpResponseHeaderSectionSize(UInt32?)
   HttpResponseHeaderSize(HttpTypesFieldSizePayload)
   HttpResponseBodySize(UInt64?)
-  HttpResponseTrailerSectionSize(UInt?)
+  HttpResponseTrailerSectionSize(UInt32?)
   HttpResponseTrailerSize(HttpTypesFieldSizePayload)
   HttpResponseTransferCoding(String?)
   HttpResponseContentCoding(String?)
@@ -72,7 +72,7 @@ pub(all) enum HttpTypesErrorCode {
 ///|
 pub(all) struct HttpTypesDnsErrorPayload {
   rcode : String?
-  info_code : UInt?
+  info_code : UInt32?
 }
 
 ///|
@@ -84,7 +84,7 @@ pub(all) struct HttpTypesTlsAlertReceivedPayload {
 ///|
 pub(all) struct HttpTypesFieldSizePayload {
   field_name : String?
-  field_size : UInt?
+  field_size : UInt32?
 }
 
 ///|
@@ -107,7 +107,7 @@ pub(all) type HttpTypesFieldName
 pub(all) type HttpTypesFieldValue
 
 ///|
-pub(all) struct HttpTypesFields(Int)
+pub(all) struct HttpTypesFields(Int32)
 
 ///|
 pub(all) type HttpTypesHeaders
@@ -116,16 +116,16 @@ pub(all) type HttpTypesHeaders
 pub(all) type HttpTypesTrailers
 
 ///|
-pub(all) struct HttpTypesRequest(Int)
+pub(all) struct HttpTypesRequest(Int32)
 
 ///|
-pub(all) struct HttpTypesRequestOptions(Int)
+pub(all) struct HttpTypesRequestOptions(Int32)
 
 ///|
 pub(all) type HttpTypesStatusCode
 
 ///|
-pub(all) struct HttpTypesResponse(Int)
+pub(all) struct HttpTypesResponse(Int32)
 
 ///|
 pub(open) trait WasiHttpTypesAdapter {

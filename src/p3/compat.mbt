@@ -5,30 +5,30 @@
 #deprecated
 pub fn FilesystemTypesDescriptor::inner(
   self : FilesystemTypesDescriptor,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn HttpTypesFields::inner(self : HttpTypesFields) -> Int {
+pub fn HttpTypesFields::inner(self : HttpTypesFields) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn HttpTypesRequest::inner(self : HttpTypesRequest) -> Int {
+pub fn HttpTypesRequest::inner(self : HttpTypesRequest) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn HttpTypesRequestOptions::inner(self : HttpTypesRequestOptions) -> Int {
+pub fn HttpTypesRequestOptions::inner(self : HttpTypesRequestOptions) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn HttpTypesResponse::inner(self : HttpTypesResponse) -> Int {
+pub fn HttpTypesResponse::inner(self : HttpTypesResponse) -> Int32 {
   self.0
 }

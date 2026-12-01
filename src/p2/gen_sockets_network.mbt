@@ -37,7 +37,7 @@ pub(all) enum SocketsNetworkIpAddressFamily {
 }
 
 ///|
-pub(all) struct SocketsNetworkIpv4Address(UInt)
+pub(all) struct SocketsNetworkIpv4Address(UInt32)
 
 ///|
 pub(all) struct SocketsNetworkIpv6Address(UInt64)
@@ -50,16 +50,16 @@ pub(all) enum SocketsNetworkIpAddress {
 
 ///|
 pub(all) struct SocketsNetworkIpv4SocketAddress {
-  port : UInt
+  port : UInt32
   address : SocketsNetworkIpv4Address
 }
 
 ///|
 pub(all) struct SocketsNetworkIpv6SocketAddress {
-  port : UInt
-  flow_info : UInt
+  port : UInt32
+  flow_info : UInt32
   address : SocketsNetworkIpv6Address
-  scope_id : UInt
+  scope_id : UInt32
 }
 
 ///|
@@ -69,7 +69,7 @@ pub(all) enum SocketsNetworkIpSocketAddress {
 }
 
 ///|
-pub(all) struct SocketsNetworkError(Int)
+pub(all) struct SocketsNetworkError(Int32)
 
 ///|
 pub(open) trait WasiSocketsNetworkAdapter {

@@ -6,16 +6,16 @@
 
 ///|
 /// Module key: HttpOutgoingHandler
-pub(all) struct HttpOutgoingHandlerOutgoingRequest(Int)
+pub(all) struct HttpOutgoingHandlerOutgoingRequest(Int32)
 
 ///|
-pub(all) struct HttpOutgoingHandlerRequestOptions(Int)
+pub(all) struct HttpOutgoingHandlerRequestOptions(Int32)
 
 ///|
-pub(all) struct HttpOutgoingHandlerFutureIncomingResponse(Int)
+pub(all) struct HttpOutgoingHandlerFutureIncomingResponse(Int32)
 
 ///|
-pub(all) struct HttpOutgoingHandlerErrorCode(Int)
+pub(all) struct HttpOutgoingHandlerErrorCode(Int32)
 
 ///|
 pub(open) trait WasiHttpOutgoingHandlerAdapter {

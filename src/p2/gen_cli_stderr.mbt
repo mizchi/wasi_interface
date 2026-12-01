@@ -6,7 +6,7 @@
 
 ///|
 /// Module key: CliStderr
-pub(all) struct CliStderrOutputStream(Int)
+pub(all) struct CliStderrOutputStream(Int32)
 
 ///|
 pub(open) trait WasiCliStderrAdapter {

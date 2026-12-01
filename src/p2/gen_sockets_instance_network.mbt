@@ -6,7 +6,7 @@
 
 ///|
 /// Module key: SocketsInstanceNetwork
-pub(all) struct SocketsInstanceNetworkNetwork(Int)
+pub(all) struct SocketsInstanceNetworkNetwork(Int32)
 
 ///|
 pub(open) trait WasiSocketsInstanceNetworkAdapter {

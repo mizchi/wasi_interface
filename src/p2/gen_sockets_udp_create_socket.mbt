@@ -6,13 +6,13 @@
 
 ///|
 /// Module key: SocketsUdpCreateSocket
-pub(all) struct SocketsUdpCreateSocketIpAddressFamily(Int)
+pub(all) struct SocketsUdpCreateSocketIpAddressFamily(Int32)
 
 ///|
-pub(all) struct SocketsUdpCreateSocketUdpSocket(Int)
+pub(all) struct SocketsUdpCreateSocketUdpSocket(Int32)
 
 ///|
-pub(all) struct SocketsUdpCreateSocketErrorCode(Int)
+pub(all) struct SocketsUdpCreateSocketErrorCode(Int32)
 
 ///|
 pub(open) trait WasiSocketsUdpCreateSocketAdapter {

@@ -6,19 +6,19 @@
 
 ///|
 /// Module key: SocketsIpNameLookup
-pub(all) struct SocketsIpNameLookupResolveAddressStream(Int)
+pub(all) struct SocketsIpNameLookupResolveAddressStream(Int32)
 
 ///|
-pub(all) struct SocketsIpNameLookupIpAddress(Int)
+pub(all) struct SocketsIpNameLookupIpAddress(Int32)
 
 ///|
-pub(all) struct SocketsIpNameLookupErrorCode(Int)
+pub(all) struct SocketsIpNameLookupErrorCode(Int32)
 
 ///|
-pub(all) struct SocketsIpNameLookupPollable(Int)
+pub(all) struct SocketsIpNameLookupPollable(Int32)
 
 ///|
-pub(all) struct SocketsIpNameLookupNetwork(Int)
+pub(all) struct SocketsIpNameLookupNetwork(Int32)
 
 ///|
 pub(open) trait WasiSocketsIpNameLookupAdapter {

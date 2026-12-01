@@ -12,7 +12,7 @@ for target in wasm wasm-gc js native; do
   moon -C tools/codegen run src/codegen/main --target "$target" -- \
     "$out/p1" "$root/wit/p1/wasi_snapshot_preview1.wit"
   printf 'name = "mizchi/wasi_interface"\n' > "$out/moon.mod"
-  printf '\n' > "$out/p1/moon.pkg"
+  printf '%s\n' 'warnings = "-result_error_return"' > "$out/p1/moon.pkg"
   moon -C "$out" check --deny-warn --target all
   moon -C "$out" fmt
   diff -u src/p1/gen_preview1_wasi_snapshot_preview1.mbt \

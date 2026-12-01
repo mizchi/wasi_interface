@@ -8,7 +8,7 @@
 /// Module key: ClocksSystemClock
 pub(all) struct ClocksSystemClockInstant {
   seconds : Int64
-  nanoseconds : UInt
+  nanoseconds : UInt32
 }
 
 ///|

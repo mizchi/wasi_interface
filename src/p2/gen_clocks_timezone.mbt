@@ -7,7 +7,7 @@
 ///|
 /// Module key: ClocksTimezone
 pub(all) struct ClocksTimezoneTimezoneDisplay {
-  utc_offset : Int
+  utc_offset : Int32
   name : String
   in_daylight_saving_time : Bool
 }
@@ -21,7 +21,7 @@ pub(open) trait WasiClocksTimezoneAdapter {
     ClocksTimezoneTimezoneDisplay,
     WasiError,
   ] = _
-  fn utc_offset(Self, ClocksTimezoneDatetime) -> Result[Int, WasiError] = _
+  fn utc_offset(Self, ClocksTimezoneDatetime) -> Result[Int32, WasiError] = _
 }
 
 ///|

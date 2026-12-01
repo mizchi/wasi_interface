@@ -6,13 +6,13 @@
 
 ///|
 /// Module key: SocketsTcpCreateSocket
-pub(all) struct SocketsTcpCreateSocketIpAddressFamily(Int)
+pub(all) struct SocketsTcpCreateSocketIpAddressFamily(Int32)
 
 ///|
-pub(all) struct SocketsTcpCreateSocketTcpSocket(Int)
+pub(all) struct SocketsTcpCreateSocketTcpSocket(Int32)
 
 ///|
-pub(all) struct SocketsTcpCreateSocketErrorCode(Int)
+pub(all) struct SocketsTcpCreateSocketErrorCode(Int32)
 
 ///|
 pub(open) trait WasiSocketsTcpCreateSocketAdapter {

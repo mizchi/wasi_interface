@@ -1,8 +1,9 @@
 ///|
+#derive(Debug, Eq)
 pub(all) suberror GenerateError {
   WitParse(String)
   GeneratedCodeParse(String)
-} derive(Debug, Eq)
+}
 
 ///|
 priv struct InterfaceShape {
@@ -14,15 +15,16 @@ priv struct InterfaceShape {
 }
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct GeneratedModule {
   file_name : String
   code : String
-} derive(Debug, Eq)
+}
 
 ///|
 priv struct GeneratedMethod {
   method_name : String
-  param_count : Int
+  param_count : Int32
 }
 
 ///|
@@ -334,7 +336,7 @@ fn join_lines(lines : Array[String]) -> String {
 }
 
 ///|
-fn line_index_from_offset(lines : Array[String], offset : Int) -> Int {
+fn line_index_from_offset(lines : Array[String], offset : Int32) -> Int32 {
   let mut acc = 0
   for i, line in lines {
     let width = line.length() + 1
@@ -347,7 +349,7 @@ fn line_index_from_offset(lines : Array[String], offset : Int) -> Int {
 }
 
 ///|
-fn without_line(lines : Array[String], index : Int) -> Array[String] {
+fn without_line(lines : Array[String], index : Int32) -> Array[String] {
   let out : Array[String] = []
   for i, line in lines {
     if i != index {
@@ -523,12 +525,21 @@ fn emit_type_expr(
       }
     @wit.TypeExpr::Option(inner) =>
       emit_type_expr(inner, prefix, imported_aliases) + "?"
+    @wit.TypeExpr::ErrorContext => "Int"
+    @wit.TypeExpr::FixedLengthList(inner, _) =>
+      "FixedArray[" + emit_type_expr(inner, prefix, imported_aliases) + "]"
+    @wit.TypeExpr::Map(key, value) =>
+      "Map[" +
+      emit_type_expr(key, prefix, imported_aliases) +
+      ", " +
+      emit_type_expr(value, prefix, imported_aliases) +
+      "]"
     @wit.TypeExpr::Future(inner) =>
-      emit_type_expr(inner, prefix, imported_aliases)
+      emit_result_type(inner, prefix, imported_aliases)
     @wit.TypeExpr::Stream(inner) =>
       match inner {
-        @wit.TypeExpr::U8 => "Bytes"
-        _ => "Array[" + emit_type_expr(inner, prefix, imported_aliases) + "]"
+        Some(@wit.TypeExpr::U8) => "Bytes"
+        _ => "Array[" + emit_result_type(inner, prefix, imported_aliases) + "]"
       }
     @wit.TypeExpr::Result(ok, err) => {
       let err_type = match err {
@@ -536,7 +547,7 @@ fn emit_type_expr(
         None => "Unit"
       }
       "Result[" +
-      emit_type_expr(ok, prefix, imported_aliases) +
+      emit_result_type(ok, prefix, imported_aliases) +
       ", " +
       err_type +
       "]"
@@ -573,7 +584,7 @@ fn emit_contract_result_type(
   match result_ty {
     Some(@wit.TypeExpr::Result(ok_ty, _)) =>
       "Result[" +
-      emit_type_expr(ok_ty, prefix, imported_aliases) +
+      emit_result_type(ok_ty, prefix, imported_aliases) +
       ", WasiError]"
     _ =>
       "Result[" +
@@ -599,11 +610,18 @@ fn collect_type_refs_from_type_expr(
       )
     @wit.TypeExpr::List(inner)
     | @wit.TypeExpr::Option(inner)
-    | @wit.TypeExpr::Future(inner)
-    | @wit.TypeExpr::Stream(inner) =>
+    | @wit.TypeExpr::FixedLengthList(inner, _) =>
+      collect_type_refs_from_type_expr(inner, refs, prefix, imported_aliases)
+    @wit.TypeExpr::Map(key, value) => {
+      collect_type_refs_from_type_expr(key, refs, prefix, imported_aliases)
+      collect_type_refs_from_type_expr(value, refs, prefix, imported_aliases)
+    }
+    @wit.TypeExpr::Future(Some(inner)) | @wit.TypeExpr::Stream(Some(inner)) =>
       collect_type_refs_from_type_expr(inner, refs, prefix, imported_aliases)
     @wit.TypeExpr::Result(ok, err) => {
-      collect_type_refs_from_type_expr(ok, refs, prefix, imported_aliases)
+      if ok is Some(ok) {
+        collect_type_refs_from_type_expr(ok, refs, prefix, imported_aliases)
+      }
       match err {
         Some(err_ty) =>
           collect_type_refs_from_type_expr(
@@ -763,10 +781,19 @@ fn emit_typedef(
 ///|
 fn method_name_from_function(func : @wit.Function) -> String {
   match func.kind {
-    @wit.FunctionKind::Freestanding => to_snake_case(func.name)
+    @wit.FunctionKind::Freestanding
+    | @wit.FunctionKind::AsyncFreestanding
+    | @wit.FunctionKind::Getter
+    | @wit.FunctionKind::Setter => to_snake_case(func.name)
     @wit.FunctionKind::Constructor(resource_name)
     | @wit.FunctionKind::Method(resource_name)
-    | @wit.FunctionKind::Static(resource_name) =>
+    | @wit.FunctionKind::AsyncMethod(resource_name)
+    | @wit.FunctionKind::MethodGetter(resource_name)
+    | @wit.FunctionKind::MethodSetter(resource_name)
+    | @wit.FunctionKind::Static(resource_name)
+    | @wit.FunctionKind::AsyncStatic(resource_name)
+    | @wit.FunctionKind::StaticGetter(resource_name)
+    | @wit.FunctionKind::StaticSetter(resource_name) =>
       to_snake_case(resource_name + "_" + func.name)
   }
 }
