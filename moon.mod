@@ -1,6 +1,6 @@
 name = "mizchi/wasi_interface"
 
-version = "0.3.2"
+version = "0.3.3"
 
 readme = "README.mbt.md"
 
