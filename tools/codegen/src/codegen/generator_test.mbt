@@ -183,6 +183,12 @@ test "generate trait adapters emit alias for use-imported types" {
       abort("expected generator success")
     }
   }
+  let types_module = match find_module_code(modules, "gen_http_types.mbt") {
+    Some(code) => code
+    None => abort("missing gen_http_types.mbt")
+  }
+  assert_true(types_module.contains("pub type HttpTypesRequest = String"))
+  assert_true(types_module.contains("pub type HttpTypesResponse = String"))
   let client_module = match find_module_code(modules, "gen_http_client.mbt") {
     Some(code) => code
     None => abort("missing gen_http_client.mbt")

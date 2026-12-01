@@ -101,19 +101,19 @@ pub(all) enum HttpTypesRequestOptionsError {
 }
 
 ///|
-pub(all) type HttpTypesFieldName
+pub type HttpTypesFieldName = String
 
 ///|
-pub(all) type HttpTypesFieldValue
+pub type HttpTypesFieldValue = Bytes
 
 ///|
 pub(all) struct HttpTypesFields(Int32)
 
 ///|
-pub(all) type HttpTypesHeaders
+pub type HttpTypesHeaders = HttpTypesFields
 
 ///|
-pub(all) type HttpTypesTrailers
+pub type HttpTypesTrailers = HttpTypesFields
 
 ///|
 pub(all) struct HttpTypesRequest(Int32)
@@ -122,7 +122,7 @@ pub(all) struct HttpTypesRequest(Int32)
 pub(all) struct HttpTypesRequestOptions(Int32)
 
 ///|
-pub(all) type HttpTypesStatusCode
+pub type HttpTypesStatusCode = UInt32
 
 ///|
 pub(all) struct HttpTypesResponse(Int32)

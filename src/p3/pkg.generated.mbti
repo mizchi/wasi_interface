@@ -16,14 +16,10 @@ pub(all) suberror WasiError {
 }
 
 // Types and methods
-pub(all) type ClocksMonotonicClockMark
-
 pub(all) struct ClocksSystemClockInstant {
   seconds : Int64
-  nanoseconds : UInt
+  nanoseconds : UInt32
 }
-
-pub(all) type ClocksTypesDuration
 
 pub(all) type FilesystemPreopensDescriptor
 
@@ -36,15 +32,13 @@ pub(all) enum FilesystemTypesAdvice {
   NoReuse
 }
 
-pub(all) struct FilesystemTypesDescriptor(Int)
+pub(all) struct FilesystemTypesDescriptor(Int32)
 #deprecated
-pub fn FilesystemTypesDescriptor::inner(Self) -> Int
-
-pub(all) type FilesystemTypesDescriptorFlags
+pub fn FilesystemTypesDescriptor::inner(Self) -> Int32
 
 pub(all) struct FilesystemTypesDescriptorStat {
-  link_count : FilesystemTypesLinkCount
-  size : FilesystemTypesFilesize
+  link_count : UInt64
+  size : UInt64
   data_access_timestamp : FilesystemTypesInstant?
   data_modification_timestamp : FilesystemTypesInstant?
   status_change_timestamp : FilesystemTypesInstant?
@@ -104,11 +98,7 @@ pub(all) enum FilesystemTypesErrorCode {
   CrossDevice
 }
 
-pub(all) type FilesystemTypesFilesize
-
 pub(all) type FilesystemTypesInstant
-
-pub(all) type FilesystemTypesLinkCount
 
 pub(all) struct FilesystemTypesMetadataHashValue {
   lower : UInt64
@@ -121,13 +111,9 @@ pub(all) enum FilesystemTypesNewTimestamp {
   Timestamp(FilesystemTypesInstant)
 }
 
-pub(all) type FilesystemTypesOpenFlags
-
-pub(all) type FilesystemTypesPathFlags
-
 pub(all) struct HttpTypesDnsErrorPayload {
   rcode : String?
-  info_code : UInt?
+  info_code : UInt32?
 }
 
 pub(all) enum HttpTypesErrorCode {
@@ -152,15 +138,15 @@ pub(all) enum HttpTypesErrorCode {
   HttpRequestMethodInvalid
   HttpRequestUriInvalid
   HttpRequestUriTooLong
-  HttpRequestHeaderSectionSize(UInt?)
+  HttpRequestHeaderSectionSize(UInt32?)
   HttpRequestHeaderSize(HttpTypesFieldSizePayload?)
-  HttpRequestTrailerSectionSize(UInt?)
+  HttpRequestTrailerSectionSize(UInt32?)
   HttpRequestTrailerSize(HttpTypesFieldSizePayload)
   HttpResponseIncomplete
-  HttpResponseHeaderSectionSize(UInt?)
+  HttpResponseHeaderSectionSize(UInt32?)
   HttpResponseHeaderSize(HttpTypesFieldSizePayload)
   HttpResponseBodySize(UInt64?)
-  HttpResponseTrailerSectionSize(UInt?)
+  HttpResponseTrailerSectionSize(UInt32?)
   HttpResponseTrailerSize(HttpTypesFieldSizePayload)
   HttpResponseTransferCoding(String?)
   HttpResponseContentCoding(String?)
@@ -172,26 +158,22 @@ pub(all) enum HttpTypesErrorCode {
   InternalError(String?)
 }
 
-pub(all) type HttpTypesFieldName
-
 pub(all) struct HttpTypesFieldSizePayload {
   field_name : String?
-  field_size : UInt?
+  field_size : UInt32?
 }
 
-pub(all) type HttpTypesFieldValue
-
-pub(all) struct HttpTypesFields(Int)
+#alias(HttpTypesHeaders)
+#alias(HttpTypesTrailers)
+pub(all) struct HttpTypesFields(Int32)
 #deprecated
-pub fn HttpTypesFields::inner(Self) -> Int
+pub fn HttpTypesFields::inner(Self) -> Int32
 
 pub(all) enum HttpTypesHeaderError {
   InvalidSyntax
   Forbidden
   Immutable
 }
-
-pub(all) type HttpTypesHeaders
 
 pub(all) enum HttpTypesMethod {
   Get
@@ -206,22 +188,22 @@ pub(all) enum HttpTypesMethod {
   Other(String)
 }
 
-pub(all) struct HttpTypesRequest(Int)
+pub(all) struct HttpTypesRequest(Int32)
 #deprecated
-pub fn HttpTypesRequest::inner(Self) -> Int
+pub fn HttpTypesRequest::inner(Self) -> Int32
 
-pub(all) struct HttpTypesRequestOptions(Int)
+pub(all) struct HttpTypesRequestOptions(Int32)
 #deprecated
-pub fn HttpTypesRequestOptions::inner(Self) -> Int
+pub fn HttpTypesRequestOptions::inner(Self) -> Int32
 
 pub(all) enum HttpTypesRequestOptionsError {
   NotSupported
   Immutable
 }
 
-pub(all) struct HttpTypesResponse(Int)
+pub(all) struct HttpTypesResponse(Int32)
 #deprecated
-pub fn HttpTypesResponse::inner(Self) -> Int
+pub fn HttpTypesResponse::inner(Self) -> Int32
 
 pub(all) enum HttpTypesScheme {
   Http
@@ -229,14 +211,10 @@ pub(all) enum HttpTypesScheme {
   Other(String)
 }
 
-pub(all) type HttpTypesStatusCode
-
 pub(all) struct HttpTypesTlsAlertReceivedPayload {
   alert_id : Byte?
   alert_message : String?
 }
-
-pub(all) type HttpTypesTrailers
 
 pub(all) enum IpNameLookupErrorCode {
   Unknown
@@ -268,18 +246,37 @@ pub(all) enum TypesErrorCode {
 }
 
 // Type aliases
+pub type ClocksMonotonicClockMark = UInt64
+
+pub type ClocksTypesDuration = UInt64
+
+pub type FilesystemTypesDescriptorFlags = UInt32
+
+pub type FilesystemTypesFilesize = UInt64
+
+pub type FilesystemTypesLinkCount = UInt64
+
+pub type FilesystemTypesOpenFlags = UInt32
+
+pub type FilesystemTypesPathFlags = UInt32
+
+pub type HttpTypesFieldName = String
+
+pub type HttpTypesFieldValue = Bytes
+
+pub type HttpTypesStatusCode = UInt32
 
 // Traits
 pub(open) trait WasiClocksMonotonicClockAdapter {
-  fn now(Self) -> Result[ClocksMonotonicClockMark, WasiError] = _
-  fn get_resolution(Self) -> Result[ClocksTypesDuration, WasiError] = _
-  fn wait_until(Self, ClocksMonotonicClockMark) -> Result[Unit, WasiError] = _
-  fn wait_for(Self, ClocksTypesDuration) -> Result[Unit, WasiError] = _
+  fn now(Self) -> Result[UInt64, WasiError] = _
+  fn get_resolution(Self) -> Result[UInt64, WasiError] = _
+  fn wait_until(Self, UInt64) -> Result[Unit, WasiError] = _
+  fn wait_for(Self, UInt64) -> Result[Unit, WasiError] = _
 }
 
 pub(open) trait WasiClocksSystemClockAdapter {
   fn now(Self) -> Result[ClocksSystemClockInstant, WasiError] = _
-  fn get_resolution(Self) -> Result[ClocksTypesDuration, WasiError] = _
+  fn get_resolution(Self) -> Result[UInt64, WasiError] = _
 }
 
 pub(open) trait WasiClocksTimezoneAdapter {
@@ -307,23 +304,23 @@ pub(open) trait WasiFilesystemPreopensAdapter {
 }
 
 pub(open) trait WasiFilesystemTypesAdapter {
-  fn descriptor_read_via_stream(Self, FilesystemTypesFilesize) -> Result[Bytes, WasiError] = _
-  fn descriptor_write_via_stream(Self, Bytes, FilesystemTypesFilesize) -> Result[Result[Unit, FilesystemTypesErrorCode], WasiError] = _
+  fn descriptor_read_via_stream(Self, UInt64) -> Result[Bytes, WasiError] = _
+  fn descriptor_write_via_stream(Self, Bytes, UInt64) -> Result[Result[Unit, FilesystemTypesErrorCode], WasiError] = _
   fn descriptor_append_via_stream(Self, Bytes) -> Result[Result[Unit, FilesystemTypesErrorCode], WasiError] = _
-  fn descriptor_advise(Self, FilesystemTypesFilesize, FilesystemTypesFilesize, FilesystemTypesAdvice) -> Result[Unit, WasiError] = _
+  fn descriptor_advise(Self, UInt64, UInt64, FilesystemTypesAdvice) -> Result[Unit, WasiError] = _
   fn descriptor_sync_data(Self) -> Result[Unit, WasiError] = _
-  fn descriptor_get_flags(Self) -> Result[FilesystemTypesDescriptorFlags, WasiError] = _
+  fn descriptor_get_flags(Self) -> Result[UInt32, WasiError] = _
   fn descriptor_get_type(Self) -> Result[FilesystemTypesDescriptorType, WasiError] = _
-  fn descriptor_set_size(Self, FilesystemTypesFilesize) -> Result[Unit, WasiError] = _
+  fn descriptor_set_size(Self, UInt64) -> Result[Unit, WasiError] = _
   fn descriptor_set_times(Self, FilesystemTypesNewTimestamp, FilesystemTypesNewTimestamp) -> Result[Unit, WasiError] = _
   fn descriptor_read_directory(Self) -> Result[Bytes, WasiError] = _
   fn descriptor_sync(Self) -> Result[Unit, WasiError] = _
   fn descriptor_create_directory_at(Self, String) -> Result[Unit, WasiError] = _
   fn descriptor_stat(Self) -> Result[FilesystemTypesDescriptorStat, WasiError] = _
-  fn descriptor_stat_at(Self, FilesystemTypesPathFlags, String) -> Result[FilesystemTypesDescriptorStat, WasiError] = _
-  fn descriptor_set_times_at(Self, FilesystemTypesPathFlags, String, FilesystemTypesNewTimestamp, FilesystemTypesNewTimestamp) -> Result[Unit, WasiError] = _
-  fn descriptor_link_at(Self, FilesystemTypesPathFlags, String, FilesystemTypesDescriptor, String) -> Result[Unit, WasiError] = _
-  fn descriptor_open_at(Self, FilesystemTypesPathFlags, String, FilesystemTypesOpenFlags) -> Result[FilesystemTypesDescriptor, WasiError] = _
+  fn descriptor_stat_at(Self, UInt32, String) -> Result[FilesystemTypesDescriptorStat, WasiError] = _
+  fn descriptor_set_times_at(Self, UInt32, String, FilesystemTypesNewTimestamp, FilesystemTypesNewTimestamp) -> Result[Unit, WasiError] = _
+  fn descriptor_link_at(Self, UInt32, String, FilesystemTypesDescriptor, String) -> Result[Unit, WasiError] = _
+  fn descriptor_open_at(Self, UInt32, String, UInt32) -> Result[FilesystemTypesDescriptor, WasiError] = _
   fn descriptor_readlink_at(Self, String) -> Result[String, WasiError] = _
   fn descriptor_remove_directory_at(Self, String) -> Result[Unit, WasiError] = _
   fn descriptor_rename_at(Self, String, FilesystemTypesDescriptor, String) -> Result[Unit, WasiError] = _
@@ -331,7 +328,7 @@ pub(open) trait WasiFilesystemTypesAdapter {
   fn descriptor_unlink_file_at(Self, String) -> Result[Unit, WasiError] = _
   fn descriptor_is_same_object(Self, FilesystemTypesDescriptor) -> Result[Bool, WasiError] = _
   fn descriptor_metadata_hash(Self) -> Result[FilesystemTypesMetadataHashValue, WasiError] = _
-  fn descriptor_metadata_hash_at(Self, FilesystemTypesPathFlags, String) -> Result[FilesystemTypesMetadataHashValue, WasiError] = _
+  fn descriptor_metadata_hash_at(Self, UInt32, String) -> Result[FilesystemTypesMetadataHashValue, WasiError] = _
 }
 
 pub(open) trait WasiHttpClientAdapter {
@@ -345,15 +342,15 @@ pub(open) trait WasiHttpHandlerAdapter {
 pub(open) trait WasiHttpTypesAdapter {
   fn fields_constructor(Self) -> Result[Unit, WasiError] = _
   fn fields_from_list(Self, Array[Bytes]) -> Result[HttpTypesFields, WasiError] = _
-  fn fields_get(Self, HttpTypesFieldName) -> Result[Array[HttpTypesFieldValue], WasiError] = _
-  fn fields_has(Self, HttpTypesFieldName) -> Result[Bool, WasiError] = _
-  fn fields_set(Self, HttpTypesFieldName, Array[HttpTypesFieldValue]) -> Result[Unit, WasiError] = _
-  fn fields_delete(Self, HttpTypesFieldName) -> Result[Unit, WasiError] = _
-  fn fields_get_and_delete(Self, HttpTypesFieldName) -> Result[Array[HttpTypesFieldValue], WasiError] = _
-  fn fields_append(Self, HttpTypesFieldName, HttpTypesFieldValue) -> Result[Unit, WasiError] = _
+  fn fields_get(Self, String) -> Result[Array[Bytes], WasiError] = _
+  fn fields_has(Self, String) -> Result[Bool, WasiError] = _
+  fn fields_set(Self, String, Array[Bytes]) -> Result[Unit, WasiError] = _
+  fn fields_delete(Self, String) -> Result[Unit, WasiError] = _
+  fn fields_get_and_delete(Self, String) -> Result[Array[Bytes], WasiError] = _
+  fn fields_append(Self, String, Bytes) -> Result[Unit, WasiError] = _
   fn fields_copy_all(Self) -> Result[Array[Bytes], WasiError] = _
   fn fields_clone(Self) -> Result[HttpTypesFields, WasiError] = _
-  fn request_new(Self, HttpTypesHeaders, Bytes?, Result[HttpTypesTrailers?, HttpTypesErrorCode], HttpTypesRequestOptions?) -> Result[Bytes, WasiError] = _
+  fn request_new(Self, HttpTypesFields, Bytes?, Result[HttpTypesFields?, HttpTypesErrorCode], HttpTypesRequestOptions?) -> Result[Bytes, WasiError] = _
   fn request_get_method(Self) -> Result[HttpTypesMethod, WasiError] = _
   fn request_set_method(Self, HttpTypesMethod) -> Result[Unit, WasiError] = _
   fn request_get_path_with_query(Self) -> Result[String?, WasiError] = _
@@ -363,20 +360,20 @@ pub(open) trait WasiHttpTypesAdapter {
   fn request_get_authority(Self) -> Result[String?, WasiError] = _
   fn request_set_authority(Self, String?) -> Result[Unit, WasiError] = _
   fn request_get_options(Self) -> Result[HttpTypesRequestOptions?, WasiError] = _
-  fn request_get_headers(Self) -> Result[HttpTypesHeaders, WasiError] = _
+  fn request_get_headers(Self) -> Result[HttpTypesFields, WasiError] = _
   fn request_consume_body(Self, HttpTypesRequest, Result[Unit, HttpTypesErrorCode]) -> Result[Bytes, WasiError] = _
   fn request_options_constructor(Self) -> Result[Unit, WasiError] = _
-  fn request_options_get_connect_timeout(Self) -> Result[ClocksTypesDuration?, WasiError] = _
-  fn request_options_set_connect_timeout(Self, ClocksTypesDuration?) -> Result[Unit, WasiError] = _
-  fn request_options_get_first_byte_timeout(Self) -> Result[ClocksTypesDuration?, WasiError] = _
-  fn request_options_set_first_byte_timeout(Self, ClocksTypesDuration?) -> Result[Unit, WasiError] = _
-  fn request_options_get_between_bytes_timeout(Self) -> Result[ClocksTypesDuration?, WasiError] = _
-  fn request_options_set_between_bytes_timeout(Self, ClocksTypesDuration?) -> Result[Unit, WasiError] = _
+  fn request_options_get_connect_timeout(Self) -> Result[UInt64?, WasiError] = _
+  fn request_options_set_connect_timeout(Self, UInt64?) -> Result[Unit, WasiError] = _
+  fn request_options_get_first_byte_timeout(Self) -> Result[UInt64?, WasiError] = _
+  fn request_options_set_first_byte_timeout(Self, UInt64?) -> Result[Unit, WasiError] = _
+  fn request_options_get_between_bytes_timeout(Self) -> Result[UInt64?, WasiError] = _
+  fn request_options_set_between_bytes_timeout(Self, UInt64?) -> Result[Unit, WasiError] = _
   fn request_options_clone(Self) -> Result[HttpTypesRequestOptions, WasiError] = _
-  fn response_new(Self, HttpTypesHeaders, Bytes?, Result[HttpTypesTrailers?, HttpTypesErrorCode]) -> Result[Bytes, WasiError] = _
-  fn response_get_status_code(Self) -> Result[HttpTypesStatusCode, WasiError] = _
-  fn response_set_status_code(Self, HttpTypesStatusCode) -> Result[Unit, WasiError] = _
-  fn response_get_headers(Self) -> Result[HttpTypesHeaders, WasiError] = _
+  fn response_new(Self, HttpTypesFields, Bytes?, Result[HttpTypesFields?, HttpTypesErrorCode]) -> Result[Bytes, WasiError] = _
+  fn response_get_status_code(Self) -> Result[UInt32, WasiError] = _
+  fn response_set_status_code(Self, UInt32) -> Result[Unit, WasiError] = _
+  fn response_get_headers(Self) -> Result[HttpTypesFields, WasiError] = _
   fn response_consume_body(Self, HttpTypesResponse, Result[Unit, HttpTypesErrorCode]) -> Result[Bytes, WasiError] = _
 }
 

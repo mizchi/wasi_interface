@@ -770,10 +770,22 @@ fn emit_typedef(
     @wit.TypeDefKind::Record(fields) =>
       emit_record_typedef(name, fields, prefix, imported_aliases)
     @wit.TypeDefKind::Enum(cases) => emit_enum_typedef(name, cases)
-    @wit.TypeDefKind::Flags(_) => "pub(all) type " + name + "\n"
+    @wit.TypeDefKind::Flags(cases) => {
+      let repr = if cases.length() <= 32 {
+        "UInt32"
+      } else {
+        "FixedArray[UInt32]"
+      }
+      "pub type " + name + " = " + repr + "\n"
+    }
     @wit.TypeDefKind::Variant(cases) =>
       emit_variant_typedef(name, cases, prefix, imported_aliases)
-    @wit.TypeDefKind::Alias(_alias_ty) => "pub(all) type " + name + "\n"
+    @wit.TypeDefKind::Alias(alias_ty) =>
+      "pub type " +
+      name +
+      " = " +
+      emit_type_expr(alias_ty, prefix, imported_aliases) +
+      "\n"
     @wit.TypeDefKind::Resource(_) => "pub(all) struct " + name + "(Int)\n"
   }
 }
