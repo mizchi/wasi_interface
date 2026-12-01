@@ -6,22 +6,22 @@
 
 ///|
 /// Module key: Preview1WasiSnapshotPreview1
-pub(all) type Preview1WasiSnapshotPreview1Fd
+pub type Preview1WasiSnapshotPreview1Fd = UInt32
 
 ///|
-pub(all) type Preview1WasiSnapshotPreview1Errno
+pub type Preview1WasiSnapshotPreview1Errno = UInt32
 
 ///|
-pub(all) type Preview1WasiSnapshotPreview1Size
+pub type Preview1WasiSnapshotPreview1Size = UInt32
 
 ///|
-pub(all) type Preview1WasiSnapshotPreview1Timestamp
+pub type Preview1WasiSnapshotPreview1Timestamp = UInt64
 
 ///|
-pub(all) type Preview1WasiSnapshotPreview1Clockid
+pub type Preview1WasiSnapshotPreview1Clockid = UInt32
 
 ///|
-pub(all) type Preview1WasiSnapshotPreview1Exitcode
+pub type Preview1WasiSnapshotPreview1Exitcode = UInt32
 
 ///|
 pub(open) trait WasiPreview1WasiSnapshotPreview1Adapter {

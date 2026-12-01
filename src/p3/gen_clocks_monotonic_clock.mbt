@@ -6,7 +6,7 @@
 
 ///|
 /// Module key: ClocksMonotonicClock
-pub(all) type ClocksMonotonicClockMark
+pub type ClocksMonotonicClockMark = UInt64
 
 ///|
 pub(open) trait WasiClocksMonotonicClockAdapter {

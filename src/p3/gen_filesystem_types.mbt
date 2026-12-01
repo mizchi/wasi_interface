@@ -6,7 +6,7 @@
 
 ///|
 /// Module key: FilesystemTypes
-pub(all) type FilesystemTypesFilesize
+pub type FilesystemTypesFilesize = UInt64
 
 ///|
 pub(all) enum FilesystemTypesDescriptorType {
@@ -21,7 +21,7 @@ pub(all) enum FilesystemTypesDescriptorType {
 }
 
 ///|
-pub(all) type FilesystemTypesDescriptorFlags
+pub type FilesystemTypesDescriptorFlags = UInt32
 
 ///|
 pub(all) struct FilesystemTypesDescriptorStat {
@@ -33,13 +33,13 @@ pub(all) struct FilesystemTypesDescriptorStat {
 }
 
 ///|
-pub(all) type FilesystemTypesPathFlags
+pub type FilesystemTypesPathFlags = UInt32
 
 ///|
-pub(all) type FilesystemTypesOpenFlags
+pub type FilesystemTypesOpenFlags = UInt32
 
 ///|
-pub(all) type FilesystemTypesLinkCount
+pub type FilesystemTypesLinkCount = UInt64
 
 ///|
 pub(all) enum FilesystemTypesNewTimestamp {

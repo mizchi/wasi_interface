@@ -7,34 +7,34 @@ package "mizchi/wasi_interface/p1"
 pub(all) suberror WasiError {
   NotImplemented(String)
   CapabilityDenied(String)
-  FromPreview1wasisnapshotpreview1errno(Preview1WasiSnapshotPreview1Errno)
+  FromPreview1wasisnapshotpreview1errno(UInt32)
 }
 
 // Types and methods
-pub(all) type Preview1WasiSnapshotPreview1Clockid
-
-pub(all) type Preview1WasiSnapshotPreview1Errno
-
-pub(all) type Preview1WasiSnapshotPreview1Exitcode
-
-pub(all) type Preview1WasiSnapshotPreview1Fd
-
-pub(all) type Preview1WasiSnapshotPreview1Size
-
-pub(all) type Preview1WasiSnapshotPreview1Timestamp
 
 // Type aliases
+pub type Preview1WasiSnapshotPreview1Clockid = UInt32
+
+pub type Preview1WasiSnapshotPreview1Errno = UInt32
+
+pub type Preview1WasiSnapshotPreview1Exitcode = UInt32
+
+pub type Preview1WasiSnapshotPreview1Fd = UInt32
+
+pub type Preview1WasiSnapshotPreview1Size = UInt32
+
+pub type Preview1WasiSnapshotPreview1Timestamp = UInt64
 
 // Traits
 pub(open) trait WasiPreview1WasiSnapshotPreview1Adapter {
   fn args_sizes_get(Self) -> Result[Bytes, WasiError] = _
-  fn args_get(Self) -> Result[Preview1WasiSnapshotPreview1Errno, WasiError] = _
+  fn args_get(Self) -> Result[UInt32, WasiError] = _
   fn environ_sizes_get(Self) -> Result[Bytes, WasiError] = _
-  fn environ_get(Self) -> Result[Preview1WasiSnapshotPreview1Errno, WasiError] = _
-  fn clock_time_get(Self, Preview1WasiSnapshotPreview1Clockid, Preview1WasiSnapshotPreview1Timestamp) -> Result[Preview1WasiSnapshotPreview1Timestamp, WasiError] = _
-  fn fd_read(Self, Preview1WasiSnapshotPreview1Fd, Preview1WasiSnapshotPreview1Size) -> Result[Bytes, WasiError] = _
-  fn fd_write(Self, Preview1WasiSnapshotPreview1Fd, Bytes) -> Result[Preview1WasiSnapshotPreview1Size, WasiError] = _
-  fn fd_close(Self, Preview1WasiSnapshotPreview1Fd) -> Result[Preview1WasiSnapshotPreview1Errno, WasiError] = _
-  fn random_get(Self, Preview1WasiSnapshotPreview1Size) -> Result[Bytes, WasiError] = _
-  fn proc_exit(Self, Preview1WasiSnapshotPreview1Exitcode) -> Result[Unit, WasiError] = _
+  fn environ_get(Self) -> Result[UInt32, WasiError] = _
+  fn clock_time_get(Self, UInt32, UInt64) -> Result[UInt64, WasiError] = _
+  fn fd_read(Self, UInt32, UInt32) -> Result[Bytes, WasiError] = _
+  fn fd_write(Self, UInt32, Bytes) -> Result[UInt32, WasiError] = _
+  fn fd_close(Self, UInt32) -> Result[UInt32, WasiError] = _
+  fn random_get(Self, UInt32) -> Result[Bytes, WasiError] = _
+  fn proc_exit(Self, UInt32) -> Result[Unit, WasiError] = _
 }

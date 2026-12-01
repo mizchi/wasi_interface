@@ -6,7 +6,7 @@
 
 ///|
 /// Module key: ClocksTypes
-pub(all) type ClocksTypesDuration
+pub type ClocksTypesDuration = UInt64
 
 ///|
 pub(open) trait WasiClocksTypesAdapter {}
