@@ -1,6 +1,6 @@
 name = "mizchi/wasi_interface_codegen"
 
-version = "0.1.1"
+version = "0.1.2"
 
 import {
   "mizchi/wit@0.4.1",
