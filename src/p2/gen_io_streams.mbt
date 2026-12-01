@@ -12,10 +12,10 @@ pub(all) enum IoStreamsStreamError {
 }
 
 ///|
-pub(all) struct IoStreamsInputStream(Int)
+pub(all) struct IoStreamsInputStream(Int32)
 
 ///|
-pub(all) struct IoStreamsOutputStream(Int)
+pub(all) struct IoStreamsOutputStream(Int32)
 
 ///|
 pub(open) trait WasiIoStreamsAdapter {

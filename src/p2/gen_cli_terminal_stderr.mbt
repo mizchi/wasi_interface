@@ -6,7 +6,7 @@
 
 ///|
 /// Module key: CliTerminalStderr
-pub(all) struct CliTerminalStderrTerminalOutput(Int)
+pub(all) struct CliTerminalStderrTerminalOutput(Int32)
 
 ///|
 pub(open) trait WasiCliTerminalStderrAdapter {

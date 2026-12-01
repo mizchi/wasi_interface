@@ -6,7 +6,7 @@
 
 ///|
 /// Module key: CliStdout
-pub(all) struct CliStdoutOutputStream(Int)
+pub(all) struct CliStdoutOutputStream(Int32)
 
 ///|
 pub(open) trait WasiCliStdoutAdapter {

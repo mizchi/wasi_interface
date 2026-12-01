@@ -6,7 +6,7 @@ fn print_usage() -> Unit {
 ///|
 fn exit_with_error(message : String) -> Unit {
   println(message)
-  @sys.exit(1)
+  @env.exit(1)
 }
 
 ///|

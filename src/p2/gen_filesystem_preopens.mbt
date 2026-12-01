@@ -6,7 +6,7 @@
 
 ///|
 /// Module key: FilesystemPreopens
-pub(all) struct FilesystemPreopensDescriptor(Int)
+pub(all) struct FilesystemPreopensDescriptor(Int32)
 
 ///|
 pub(open) trait WasiFilesystemPreopensAdapter {

@@ -1,7 +1,6 @@
 import {
   "mizchi/wasi_interface_codegen/codegen",
   "moonbitlang/x/fs",
-  "moonbitlang/x/sys",
   "moonbitlang/core/env",
 }
 

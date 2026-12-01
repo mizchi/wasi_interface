@@ -13,31 +13,31 @@ pub(all) enum SocketsTcpShutdownType {
 }
 
 ///|
-pub(all) struct SocketsTcpTcpSocket(Int)
+pub(all) struct SocketsTcpTcpSocket(Int32)
 
 ///|
-pub(all) struct SocketsTcpNetwork(Int)
+pub(all) struct SocketsTcpNetwork(Int32)
 
 ///|
-pub(all) struct SocketsTcpIpSocketAddress(Int)
+pub(all) struct SocketsTcpIpSocketAddress(Int32)
 
 ///|
-pub(all) struct SocketsTcpErrorCode(Int)
+pub(all) struct SocketsTcpErrorCode(Int32)
 
 ///|
-pub(all) struct SocketsTcpInputStream(Int)
+pub(all) struct SocketsTcpInputStream(Int32)
 
 ///|
-pub(all) struct SocketsTcpOutputStream(Int)
+pub(all) struct SocketsTcpOutputStream(Int32)
 
 ///|
-pub(all) struct SocketsTcpIpAddressFamily(Int)
+pub(all) struct SocketsTcpIpAddressFamily(Int32)
 
 ///|
 pub(all) struct SocketsTcpDuration(UInt64)
 
 ///|
-pub(all) struct SocketsTcpPollable(Int)
+pub(all) struct SocketsTcpPollable(Int32)
 
 ///|
 pub(open) trait WasiSocketsTcpAdapter {
@@ -87,8 +87,8 @@ pub(open) trait WasiSocketsTcpAdapter {
     Unit,
     WasiError,
   ] = _
-  fn tcp_socket_keep_alive_count(Self) -> Result[UInt, WasiError] = _
-  fn tcp_socket_set_keep_alive_count(Self, UInt) -> Result[Unit, WasiError] = _
+  fn tcp_socket_keep_alive_count(Self) -> Result[UInt32, WasiError] = _
+  fn tcp_socket_set_keep_alive_count(Self, UInt32) -> Result[Unit, WasiError] = _
   fn tcp_socket_hop_limit(Self) -> Result[Byte, WasiError] = _
   fn tcp_socket_set_hop_limit(Self, Byte) -> Result[Unit, WasiError] = _
   fn tcp_socket_receive_buffer_size(Self) -> Result[UInt64, WasiError] = _

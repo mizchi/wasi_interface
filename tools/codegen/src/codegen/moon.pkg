@@ -3,3 +3,7 @@ import {
   "moonbitlang/parser",
   "moonbitlang/x/fs",
 }
+
+// The generator returns errors as ordinary data consumed by the CLI.
+
+warnings = "-result_error_return"

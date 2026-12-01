@@ -21,13 +21,13 @@ pub(all) enum FilesystemTypesDescriptorType {
 }
 
 ///|
-pub(all) struct FilesystemTypesDescriptorFlags(UInt)
+pub(all) struct FilesystemTypesDescriptorFlags(UInt32)
 
 ///|
-pub(all) struct FilesystemTypesPathFlags(UInt)
+pub(all) struct FilesystemTypesPathFlags(UInt32)
 
 ///|
-pub(all) struct FilesystemTypesOpenFlags(Int)
+pub(all) struct FilesystemTypesOpenFlags(Int32)
 
 ///|
 pub(all) struct FilesystemTypesLinkCount(UInt64)
@@ -111,22 +111,22 @@ pub(all) struct FilesystemTypesMetadataHashValue {
 }
 
 ///|
-pub(all) struct FilesystemTypesDescriptor(Int)
+pub(all) struct FilesystemTypesDescriptor(Int32)
 
 ///|
-pub(all) struct FilesystemTypesDirectoryEntryStream(Int)
+pub(all) struct FilesystemTypesDirectoryEntryStream(Int32)
 
 ///|
 pub(all) struct FilesystemTypesDatetime(UInt64)
 
 ///|
-pub(all) struct FilesystemTypesInputStream(Int)
+pub(all) struct FilesystemTypesInputStream(Int32)
 
 ///|
-pub(all) struct FilesystemTypesOutputStream(Int)
+pub(all) struct FilesystemTypesOutputStream(Int32)
 
 ///|
-pub(all) struct FilesystemTypesError(Int)
+pub(all) struct FilesystemTypesError(Int32)
 
 ///|
 pub(open) trait WasiFilesystemTypesAdapter {

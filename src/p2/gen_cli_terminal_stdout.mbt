@@ -6,7 +6,7 @@
 
 ///|
 /// Module key: CliTerminalStdout
-pub(all) struct CliTerminalStdoutTerminalOutput(Int)
+pub(all) struct CliTerminalStdoutTerminalOutput(Int32)
 
 ///|
 pub(open) trait WasiCliTerminalStdoutAdapter {

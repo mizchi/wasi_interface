@@ -15,3 +15,7 @@ description = "WASI Preview2/Preview3 contract definitions for host integration 
 source = "src"
 
 preferred_target = "wasm-gc"
+
+// The public WASI contracts carry Result values as ABI data.
+
+warnings = "-result_error_return"

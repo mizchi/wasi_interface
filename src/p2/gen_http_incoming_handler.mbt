@@ -6,10 +6,10 @@
 
 ///|
 /// Module key: HttpIncomingHandler
-pub(all) struct HttpIncomingHandlerIncomingRequest(Int)
+pub(all) struct HttpIncomingHandlerIncomingRequest(Int32)
 
 ///|
-pub(all) struct HttpIncomingHandlerResponseOutparam(Int)
+pub(all) struct HttpIncomingHandlerResponseOutparam(Int32)
 
 ///|
 pub(open) trait WasiHttpIncomingHandlerAdapter {

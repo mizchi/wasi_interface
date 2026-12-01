@@ -32,10 +32,11 @@ pub fn generate_trait_adapters_from_wit_source(String) -> Result[String, Generat
 pub fn generate_trait_adapters_from_wit_sources(Array[String]) -> Result[String, GenerateError]
 
 // Errors
+#derive(Eq, @debug.Debug)
 pub(all) suberror GenerateError {
   WitParse(String)
   GeneratedCodeParse(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn GenerateError::equal(Self, Self) -> Bool
 pub fn GenerateError::not_equal(Self, Self) -> Bool
 pub fn GenerateError::output(Self, &Logger) -> Unit
@@ -44,10 +45,11 @@ pub fn GenerateError::to_string(Self) -> String
 pub impl Show for GenerateError
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct GeneratedModule {
   file_name : String
   code : String
-} derive(Eq, @debug.Debug)
+}
 pub fn GeneratedModule::equal(Self, Self) -> Bool
 pub fn GeneratedModule::not_equal(Self, Self) -> Bool
 pub fn GeneratedModule::output(Self, &Logger) -> Unit

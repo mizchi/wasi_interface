@@ -6,7 +6,7 @@
 
 ///|
 /// Module key: IoError
-pub(all) struct IoErrorError(Int)
+pub(all) struct IoErrorError(Int32)
 
 ///|
 pub(open) trait WasiIoErrorAdapter {

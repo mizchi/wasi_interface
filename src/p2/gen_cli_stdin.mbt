@@ -6,7 +6,7 @@
 
 ///|
 /// Module key: CliStdin
-pub(all) struct CliStdinInputStream(Int)
+pub(all) struct CliStdinInputStream(Int32)
 
 ///|
 pub(open) trait WasiCliStdinAdapter {

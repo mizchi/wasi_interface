@@ -110,7 +110,7 @@ pub(all) struct FilesystemTypesMetadataHashValue {
 }
 
 ///|
-pub(all) struct FilesystemTypesDescriptor(Int)
+pub(all) struct FilesystemTypesDescriptor(Int32)
 
 ///|
 pub(all) type FilesystemTypesInstant

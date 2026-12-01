@@ -3,19 +3,19 @@
 
 ///|
 #deprecated
-pub fn CliStderrOutputStream::inner(self : CliStderrOutputStream) -> Int {
+pub fn CliStderrOutputStream::inner(self : CliStderrOutputStream) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn CliStdinInputStream::inner(self : CliStdinInputStream) -> Int {
+pub fn CliStdinInputStream::inner(self : CliStdinInputStream) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn CliStdoutOutputStream::inner(self : CliStdoutOutputStream) -> Int {
+pub fn CliStdoutOutputStream::inner(self : CliStdoutOutputStream) -> Int32 {
   self.0
 }
 
@@ -23,7 +23,7 @@ pub fn CliStdoutOutputStream::inner(self : CliStdoutOutputStream) -> Int {
 #deprecated
 pub fn CliTerminalStderrTerminalOutput::inner(
   self : CliTerminalStderrTerminalOutput,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -31,7 +31,7 @@ pub fn CliTerminalStderrTerminalOutput::inner(
 #deprecated
 pub fn CliTerminalStdinTerminalInput::inner(
   self : CliTerminalStdinTerminalInput,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -39,7 +39,7 @@ pub fn CliTerminalStdinTerminalInput::inner(
 #deprecated
 pub fn CliTerminalStdoutTerminalOutput::inner(
   self : CliTerminalStdoutTerminalOutput,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -63,7 +63,7 @@ pub fn ClocksMonotonicClockInstant::inner(
 #deprecated
 pub fn ClocksMonotonicClockPollable::inner(
   self : ClocksMonotonicClockPollable,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -77,7 +77,7 @@ pub fn ClocksTimezoneDatetime::inner(self : ClocksTimezoneDatetime) -> UInt64 {
 #deprecated
 pub fn FilesystemPreopensDescriptor::inner(
   self : FilesystemPreopensDescriptor,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -91,7 +91,7 @@ pub fn FilesystemTypesDatetime::inner(self : FilesystemTypesDatetime) -> UInt64 
 #deprecated
 pub fn FilesystemTypesDescriptor::inner(
   self : FilesystemTypesDescriptor,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -99,7 +99,7 @@ pub fn FilesystemTypesDescriptor::inner(
 #deprecated
 pub fn FilesystemTypesDescriptorFlags::inner(
   self : FilesystemTypesDescriptorFlags,
-) -> UInt {
+) -> UInt32 {
   self.0
 }
 
@@ -107,13 +107,13 @@ pub fn FilesystemTypesDescriptorFlags::inner(
 #deprecated
 pub fn FilesystemTypesDirectoryEntryStream::inner(
   self : FilesystemTypesDirectoryEntryStream,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn FilesystemTypesError::inner(self : FilesystemTypesError) -> Int {
+pub fn FilesystemTypesError::inner(self : FilesystemTypesError) -> Int32 {
   self.0
 }
 
@@ -127,7 +127,7 @@ pub fn FilesystemTypesFilesize::inner(self : FilesystemTypesFilesize) -> UInt64 
 #deprecated
 pub fn FilesystemTypesInputStream::inner(
   self : FilesystemTypesInputStream,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -141,7 +141,9 @@ pub fn FilesystemTypesLinkCount::inner(
 
 ///|
 #deprecated
-pub fn FilesystemTypesOpenFlags::inner(self : FilesystemTypesOpenFlags) -> Int {
+pub fn FilesystemTypesOpenFlags::inner(
+  self : FilesystemTypesOpenFlags,
+) -> Int32 {
   self.0
 }
 
@@ -149,13 +151,15 @@ pub fn FilesystemTypesOpenFlags::inner(self : FilesystemTypesOpenFlags) -> Int {
 #deprecated
 pub fn FilesystemTypesOutputStream::inner(
   self : FilesystemTypesOutputStream,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn FilesystemTypesPathFlags::inner(self : FilesystemTypesPathFlags) -> UInt {
+pub fn FilesystemTypesPathFlags::inner(
+  self : FilesystemTypesPathFlags,
+) -> UInt32 {
   self.0
 }
 
@@ -163,7 +167,7 @@ pub fn FilesystemTypesPathFlags::inner(self : FilesystemTypesPathFlags) -> UInt 
 #deprecated
 pub fn HttpIncomingHandlerIncomingRequest::inner(
   self : HttpIncomingHandlerIncomingRequest,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -171,7 +175,7 @@ pub fn HttpIncomingHandlerIncomingRequest::inner(
 #deprecated
 pub fn HttpIncomingHandlerResponseOutparam::inner(
   self : HttpIncomingHandlerResponseOutparam,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -179,7 +183,7 @@ pub fn HttpIncomingHandlerResponseOutparam::inner(
 #deprecated
 pub fn HttpOutgoingHandlerErrorCode::inner(
   self : HttpOutgoingHandlerErrorCode,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -187,7 +191,7 @@ pub fn HttpOutgoingHandlerErrorCode::inner(
 #deprecated
 pub fn HttpOutgoingHandlerFutureIncomingResponse::inner(
   self : HttpOutgoingHandlerFutureIncomingResponse,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -195,7 +199,7 @@ pub fn HttpOutgoingHandlerFutureIncomingResponse::inner(
 #deprecated
 pub fn HttpOutgoingHandlerOutgoingRequest::inner(
   self : HttpOutgoingHandlerOutgoingRequest,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -203,7 +207,7 @@ pub fn HttpOutgoingHandlerOutgoingRequest::inner(
 #deprecated
 pub fn HttpOutgoingHandlerRequestOptions::inner(
   self : HttpOutgoingHandlerRequestOptions,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -233,7 +237,7 @@ pub fn HttpTypesFieldValue::inner(self : HttpTypesFieldValue) -> Bytes {
 
 ///|
 #deprecated
-pub fn HttpTypesFields::inner(self : HttpTypesFields) -> Int {
+pub fn HttpTypesFields::inner(self : HttpTypesFields) -> Int32 {
   self.0
 }
 
@@ -241,31 +245,33 @@ pub fn HttpTypesFields::inner(self : HttpTypesFields) -> Int {
 #deprecated
 pub fn HttpTypesFutureIncomingResponse::inner(
   self : HttpTypesFutureIncomingResponse,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn HttpTypesFutureTrailers::inner(self : HttpTypesFutureTrailers) -> Int {
+pub fn HttpTypesFutureTrailers::inner(self : HttpTypesFutureTrailers) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn HttpTypesHeaders::inner(self : HttpTypesHeaders) -> Int {
+pub fn HttpTypesHeaders::inner(self : HttpTypesHeaders) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn HttpTypesIncomingBody::inner(self : HttpTypesIncomingBody) -> Int {
+pub fn HttpTypesIncomingBody::inner(self : HttpTypesIncomingBody) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn HttpTypesIncomingRequest::inner(self : HttpTypesIncomingRequest) -> Int {
+pub fn HttpTypesIncomingRequest::inner(
+  self : HttpTypesIncomingRequest,
+) -> Int32 {
   self.0
 }
 
@@ -273,25 +279,27 @@ pub fn HttpTypesIncomingRequest::inner(self : HttpTypesIncomingRequest) -> Int {
 #deprecated
 pub fn HttpTypesIncomingResponse::inner(
   self : HttpTypesIncomingResponse,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn HttpTypesIoError::inner(self : HttpTypesIoError) -> Int {
+pub fn HttpTypesIoError::inner(self : HttpTypesIoError) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn HttpTypesOutgoingBody::inner(self : HttpTypesOutgoingBody) -> Int {
+pub fn HttpTypesOutgoingBody::inner(self : HttpTypesOutgoingBody) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn HttpTypesOutgoingRequest::inner(self : HttpTypesOutgoingRequest) -> Int {
+pub fn HttpTypesOutgoingRequest::inner(
+  self : HttpTypesOutgoingRequest,
+) -> Int32 {
   self.0
 }
 
@@ -299,25 +307,25 @@ pub fn HttpTypesOutgoingRequest::inner(self : HttpTypesOutgoingRequest) -> Int {
 #deprecated
 pub fn HttpTypesOutgoingResponse::inner(
   self : HttpTypesOutgoingResponse,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn HttpTypesOutputStream::inner(self : HttpTypesOutputStream) -> Int {
+pub fn HttpTypesOutputStream::inner(self : HttpTypesOutputStream) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn HttpTypesPollable::inner(self : HttpTypesPollable) -> Int {
+pub fn HttpTypesPollable::inner(self : HttpTypesPollable) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn HttpTypesRequestOptions::inner(self : HttpTypesRequestOptions) -> Int {
+pub fn HttpTypesRequestOptions::inner(self : HttpTypesRequestOptions) -> Int32 {
   self.0
 }
 
@@ -325,43 +333,43 @@ pub fn HttpTypesRequestOptions::inner(self : HttpTypesRequestOptions) -> Int {
 #deprecated
 pub fn HttpTypesResponseOutparam::inner(
   self : HttpTypesResponseOutparam,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn HttpTypesStatusCode::inner(self : HttpTypesStatusCode) -> Int {
+pub fn HttpTypesStatusCode::inner(self : HttpTypesStatusCode) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn HttpTypesTrailers::inner(self : HttpTypesTrailers) -> Int {
+pub fn HttpTypesTrailers::inner(self : HttpTypesTrailers) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn IoErrorError::inner(self : IoErrorError) -> Int {
+pub fn IoErrorError::inner(self : IoErrorError) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn IoPollPollable::inner(self : IoPollPollable) -> Int {
+pub fn IoPollPollable::inner(self : IoPollPollable) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn IoStreamsInputStream::inner(self : IoStreamsInputStream) -> Int {
+pub fn IoStreamsInputStream::inner(self : IoStreamsInputStream) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn IoStreamsOutputStream::inner(self : IoStreamsOutputStream) -> Int {
+pub fn IoStreamsOutputStream::inner(self : IoStreamsOutputStream) -> Int32 {
   self.0
 }
 
@@ -369,7 +377,7 @@ pub fn IoStreamsOutputStream::inner(self : IoStreamsOutputStream) -> Int {
 #deprecated
 pub fn SocketsInstanceNetworkNetwork::inner(
   self : SocketsInstanceNetworkNetwork,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -377,7 +385,7 @@ pub fn SocketsInstanceNetworkNetwork::inner(
 #deprecated
 pub fn SocketsIpNameLookupErrorCode::inner(
   self : SocketsIpNameLookupErrorCode,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -385,7 +393,7 @@ pub fn SocketsIpNameLookupErrorCode::inner(
 #deprecated
 pub fn SocketsIpNameLookupIpAddress::inner(
   self : SocketsIpNameLookupIpAddress,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -393,7 +401,7 @@ pub fn SocketsIpNameLookupIpAddress::inner(
 #deprecated
 pub fn SocketsIpNameLookupNetwork::inner(
   self : SocketsIpNameLookupNetwork,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -401,7 +409,7 @@ pub fn SocketsIpNameLookupNetwork::inner(
 #deprecated
 pub fn SocketsIpNameLookupPollable::inner(
   self : SocketsIpNameLookupPollable,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -409,13 +417,13 @@ pub fn SocketsIpNameLookupPollable::inner(
 #deprecated
 pub fn SocketsIpNameLookupResolveAddressStream::inner(
   self : SocketsIpNameLookupResolveAddressStream,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn SocketsNetworkError::inner(self : SocketsNetworkError) -> Int {
+pub fn SocketsNetworkError::inner(self : SocketsNetworkError) -> Int32 {
   self.0
 }
 
@@ -423,7 +431,7 @@ pub fn SocketsNetworkError::inner(self : SocketsNetworkError) -> Int {
 #deprecated
 pub fn SocketsNetworkIpv4Address::inner(
   self : SocketsNetworkIpv4Address,
-) -> UInt {
+) -> UInt32 {
   self.0
 }
 
@@ -439,7 +447,7 @@ pub fn SocketsNetworkIpv6Address::inner(
 #deprecated
 pub fn SocketsTcpCreateSocketErrorCode::inner(
   self : SocketsTcpCreateSocketErrorCode,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -447,7 +455,7 @@ pub fn SocketsTcpCreateSocketErrorCode::inner(
 #deprecated
 pub fn SocketsTcpCreateSocketIpAddressFamily::inner(
   self : SocketsTcpCreateSocketIpAddressFamily,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -455,7 +463,7 @@ pub fn SocketsTcpCreateSocketIpAddressFamily::inner(
 #deprecated
 pub fn SocketsTcpCreateSocketTcpSocket::inner(
   self : SocketsTcpCreateSocketTcpSocket,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -467,13 +475,13 @@ pub fn SocketsTcpDuration::inner(self : SocketsTcpDuration) -> UInt64 {
 
 ///|
 #deprecated
-pub fn SocketsTcpErrorCode::inner(self : SocketsTcpErrorCode) -> Int {
+pub fn SocketsTcpErrorCode::inner(self : SocketsTcpErrorCode) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn SocketsTcpInputStream::inner(self : SocketsTcpInputStream) -> Int {
+pub fn SocketsTcpInputStream::inner(self : SocketsTcpInputStream) -> Int32 {
   self.0
 }
 
@@ -481,7 +489,7 @@ pub fn SocketsTcpInputStream::inner(self : SocketsTcpInputStream) -> Int {
 #deprecated
 pub fn SocketsTcpIpAddressFamily::inner(
   self : SocketsTcpIpAddressFamily,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -489,31 +497,31 @@ pub fn SocketsTcpIpAddressFamily::inner(
 #deprecated
 pub fn SocketsTcpIpSocketAddress::inner(
   self : SocketsTcpIpSocketAddress,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn SocketsTcpNetwork::inner(self : SocketsTcpNetwork) -> Int {
+pub fn SocketsTcpNetwork::inner(self : SocketsTcpNetwork) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn SocketsTcpOutputStream::inner(self : SocketsTcpOutputStream) -> Int {
+pub fn SocketsTcpOutputStream::inner(self : SocketsTcpOutputStream) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn SocketsTcpPollable::inner(self : SocketsTcpPollable) -> Int {
+pub fn SocketsTcpPollable::inner(self : SocketsTcpPollable) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn SocketsTcpTcpSocket::inner(self : SocketsTcpTcpSocket) -> Int {
+pub fn SocketsTcpTcpSocket::inner(self : SocketsTcpTcpSocket) -> Int32 {
   self.0
 }
 
@@ -521,7 +529,7 @@ pub fn SocketsTcpTcpSocket::inner(self : SocketsTcpTcpSocket) -> Int {
 #deprecated
 pub fn SocketsUdpCreateSocketErrorCode::inner(
   self : SocketsUdpCreateSocketErrorCode,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -529,7 +537,7 @@ pub fn SocketsUdpCreateSocketErrorCode::inner(
 #deprecated
 pub fn SocketsUdpCreateSocketIpAddressFamily::inner(
   self : SocketsUdpCreateSocketIpAddressFamily,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -537,13 +545,13 @@ pub fn SocketsUdpCreateSocketIpAddressFamily::inner(
 #deprecated
 pub fn SocketsUdpCreateSocketUdpSocket::inner(
   self : SocketsUdpCreateSocketUdpSocket,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn SocketsUdpErrorCode::inner(self : SocketsUdpErrorCode) -> Int {
+pub fn SocketsUdpErrorCode::inner(self : SocketsUdpErrorCode) -> Int32 {
   self.0
 }
 
@@ -551,7 +559,7 @@ pub fn SocketsUdpErrorCode::inner(self : SocketsUdpErrorCode) -> Int {
 #deprecated
 pub fn SocketsUdpIncomingDatagramStream::inner(
   self : SocketsUdpIncomingDatagramStream,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -559,7 +567,7 @@ pub fn SocketsUdpIncomingDatagramStream::inner(
 #deprecated
 pub fn SocketsUdpIpAddressFamily::inner(
   self : SocketsUdpIpAddressFamily,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
@@ -567,13 +575,13 @@ pub fn SocketsUdpIpAddressFamily::inner(
 #deprecated
 pub fn SocketsUdpIpSocketAddress::inner(
   self : SocketsUdpIpSocketAddress,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn SocketsUdpNetwork::inner(self : SocketsUdpNetwork) -> Int {
+pub fn SocketsUdpNetwork::inner(self : SocketsUdpNetwork) -> Int32 {
   self.0
 }
 
@@ -581,18 +589,18 @@ pub fn SocketsUdpNetwork::inner(self : SocketsUdpNetwork) -> Int {
 #deprecated
 pub fn SocketsUdpOutgoingDatagramStream::inner(
   self : SocketsUdpOutgoingDatagramStream,
-) -> Int {
+) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn SocketsUdpPollable::inner(self : SocketsUdpPollable) -> Int {
+pub fn SocketsUdpPollable::inner(self : SocketsUdpPollable) -> Int32 {
   self.0
 }
 
 ///|
 #deprecated
-pub fn SocketsUdpUdpSocket::inner(self : SocketsUdpUdpSocket) -> Int {
+pub fn SocketsUdpUdpSocket::inner(self : SocketsUdpUdpSocket) -> Int32 {
   self.0
 }
